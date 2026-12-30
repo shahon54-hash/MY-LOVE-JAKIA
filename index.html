@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Secret For You ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="hearts-bg" aria-hidden="true"></div>
+
+  <!-- 1. Secret Lock Screen -->
+  <section id="lock-screen" class="screen active">
+    <div class="lock-card glass">
+      <div class="lock-badge">HAPPY NEW YEAR 2027 ✨🥂</div>
+      <div class="lock-icon">♥</div>
+      <h1>A Secret For You</h1>
+      <p class="hint">Enter our special code to unlock (Hint: <strong>1402</strong>)</p>
+      <div class="code-input-group">
+        <input type="password" id="secret-code" placeholder="••••" maxlength="10" inputmode="numeric" />
+        <button id="unlock-btn" class="btn-gold">Unlock</button>
+      </div>
+      <p id="error-msg" class="error-msg"></p>
+    </div>
+  </section>
+
+  <!-- 2. Multi-Page App -->
+  <main id="main-content" class="hidden">
+    <!-- Hidden YouTube Background Music Player (IGT0kzjUzIs) -->
+    <div id="yt-player-wrap" class="yt-hidden" aria-hidden="true"></div>
+    <button id="music-toggle" class="music-btn glass" aria-label="Toggle music">🔊</button>
+
+    <!-- PAGE 1: Love Letter -->
+    <section id="page-letter" class="page active">
+      <div class="container">
+        <p class="subtitle">For My Favorite Person</p>
+        <h2>I Wrote This For You</h2>
+
+        <div class="envelope-stage">
+          <div class="envelope-3d" id="envelope" role="button" tabindex="0" aria-label="Open love letter">
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="wax-seal">♥</div>
+            <p class="tap-hint">Tap to open</p>
+          </div>
+
+          <article class="letter-paper" id="letter-paper">
+            <div class="letter-inner">
+              <h3>My Dear Jakia,</h3>
+              <p class="reveal-line">
+                From the moment you walked into my life, everything became softer, brighter, and infinitely more meaningful.
+              </p>
+              <p class="reveal-line">
+                Every little laugh, every late-night conversation, and every quiet moment with you is something I treasure more than words can say.
+              </p>
+              <p class="reveal-line">
+                I wanted to create a little corner of the world that belongs only to us—just to remind you how deeply you are loved.
+              </p>
+              <p class="signature reveal-line">Forever yours ♥</p>
+            </div>
+          </article>
+        </div>
+
+        <button class="btn-gold next-page-btn" data-next="page-gallery">Next: Your Beautiful Face →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Your Beautiful Face (Swipeable Slider) -->
+    <section id="page-gallery" class="page">
+      <div class="container">
+        <p class="subtitle">My Favorite View</p>
+        <h2>Your Beautiful Face</h2>
+        <p class="section-subtitle">Swipe or use arrows to slide through</p>
+
+        <div class="slider-wrapper glass">
+          <div class="slider-track" id="slider-track">
+            <div class="slide">
+              <img src="images/photo1.jpg" alt="Your Beautiful Face 1" />
+              <p class="slide-caption">The smile that steals my heart every single time ♥</p>
+            </div>
+            <div class="slide">
+              <img src="images/photo2.jpg" alt="Your Beautiful Face 2" />
+              <p class="slide-caption">Effortlessly gorgeous, always ✨</p>
+            </div>
+            <div class="slide">
+              <img src="images/photo3.jpg" alt="Your Beautiful Face 3" />
+              <p class="slide-caption">My favorite person in the entire world</p>
+            </div>
+            <div class="slide">
+              <img src="images/photo4.jpg" alt="Your Beautiful Face 4" />
+              <p class="slide-caption">Every glance feels like pure magic</p>
+            </div>
+            <div class="slide">
+              <img src="images/photo5.jpg" alt="Your Beautiful Face 5" />
+              <p class="slide-caption">Happy New Year 2027, My Love 🥂♥</p>
+            </div>
+          </div>
+
+          <button class="slider-btn prev" id="prev-slide" aria-label="Previous photo">‹</button>
+          <button class="slider-btn next" id="next-slide" aria-label="Next photo">›</button>
+          <div class="slider-dots" id="slider-dots"></div>
+        </div>
+
+        <button class="btn-gold next-page-btn" data-next="page-reasons">Next: Why I Love You →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Reasons I Love You -->
+    <section id="page-reasons" class="page">
+      <div class="container">
+        <p class="subtitle">From My Heart</p>
+        <h2>Why I Love You</h2>
+        <p class="section-subtitle">Tap any card to reveal a little secret</p>
+
+        <div class="reasons-grid">
+          <div class="reason-card glass" tabindex="0">
+            <span class="reason-num">01</span>
+            <h3>Your Smile</h3>
+            <p>One look at your smile makes my worst day instantly better.</p>
+          </div>
+          <div class="reason-card glass" tabindex="0">
+            <span class="reason-num">02</span>
+            <h3>Your Kindness</h3>
+            <p>The way you care so deeply makes you the most beautiful soul I know.</p>
+          </div>
+          <div class="reason-card glass" tabindex="0">
+            <span class="reason-num">03</span>
+            <h3>Our Laughs</h3>
+            <p>Even doing nothing with you feels like my favorite adventure.</p>
+          </div>
+          <div class="reason-card glass" tabindex="0">
+            <span class="reason-num">04</span>
+            <h3>Just Being You</h3>
+            <p>You don't even have to try—you are everything I ever wished for.</p>
+          </div>
+        </div>
+
+        <button class="btn-gold next-page-btn" data-next="page-proposal">Next: One Last Question →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: The Big Question -->
+    <section id="page-proposal" class="page">
+      <div class="container">
+        <div class="proposal-box glass">
+          <p class="subtitle">One Last Question</p>
+          <h2>Will You Be Mine Forever?</h2>
+          <p class="proposal-sub">I promise to choose you, cherish you, and make you smile every single day.</p>
+          <div class="proposal-buttons" id="proposal-buttons">
+            <button id="yes-btn" class="btn-gold">Yes, Forever ♥</button>
+            <button id="no-btn" class="btn-outline">No</button>
+          </div>
+          <div id="celebration" class="celebration hidden">
+            <h3>Happy New Year 2027 &amp; Forever Together! 🥂♥</h3>
+            <p>You just made me the happiest person alive. I love you endlessly!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
